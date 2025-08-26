@@ -1,0 +1,463 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лучшие места Екатеринбурга</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+    <header class="hero-section">
+        <div class="hero-content">
+            <div style="font-size: 20px;">
+                <h1>Wellcome to Ekaterinburg</h1><br>
+                <p>
+                    Welcome to our Yekaterinburg travel guide site, created by UrFU students specifically for<br>
+                    foreigners seeking to get to know this amazing city better! Here you will find everything<br> you need
+                    for an unforgettable trip: in the <strong>"Restaurants"</strong> section we have collected the most<br> delicious restaurants,
+                    in the <strong>"Hotels"</strong> section — the most cozy places to stay overnight, and in the
+                    <strong>"Museums"</strong> <br>section — the most interesting expositions that are worth seeing.
+                </p><br><p>After selection <strong>click</strong> on any card to show the place on the map </p><br><br>
+                <div class="toggle-buttons">
+                    <button onclick="showSection('restaurants')">Restaurants</button>
+                    <button onclick="showSection('museums')">Museums</button>
+                    <button onclick="showSection('hotels')">Hotels</button>
+                </div>
+            </div>
+        </div>
+            <div class="background-image"></div>
+</header>
+
+    <main>
+        <section id="restaurants" class="info-section hidden">
+            <div class="card full-width" style="background-image: url('images/BigG.jpg');" onclick="showOnMap(56.848069, 60.591716, 'Bolshoy Gruzinski')">
+                <div class="card-text left">
+                    <div style="font-size: 20px;">
+                        <h2>Bolshoy Gruzinski</h2><br><br>
+                        <p>Lunch and Dinner. The most authentic Georgian food where you can enjoy the moment, lovely place, good vibe and perfect for celebrating.</p><br>
+                        <p><strong>The Average check:</strong> 1500 rubles</p><br>
+                        <p><strong>The Opening hours:</strong></p>
+                            <p>Sunday-Thursday: 12:00 pm-00:00 am</p>
+                            <p>Friday-Saturday: 12:00 pm-01:00 am</p><br>
+                        <p>Olimpiyskaya Embankment, 7</p><br>
+                        <p><strong>Phone:</strong> +7 (343) 272-92-07</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card full-width" style="background-image: url('images/Nigora2.jpg'); " onclick="showOnMap(56.826990, 60.598723, 'Nigora')">
+                <div class="card-text right">
+                    <div style="font-size: 20px;">
+                        <h2>Nigora</h2><br><br>
+                        <p>Lunch and Dinner. The Uzbekistan cuisine ready to serve here where you feel like home cooked. Including, kebabs, delicious manty dumplings and more.</p><br>
+                        <p><strong>The Average check:</strong> 800 rubles</p><br>
+                        <p><strong>The Opening hours:</strong></p>
+                            <p>Daily: 12:00 pm-00:00 am</p><br>
+                        <p>Kuybyshera street, 55</p><br>
+                        <p><strong>Phone:</strong> +7 (343) 295-14-17</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card full-width" style="background-image: url('images/restaurant2.jpg');" onclick="showOnMap(56.837869, 60.607985, 'The Rosy Jane')">
+                <div class="card-text left">
+                    <div style="font-size: 20px;">
+                        <h2>The Rosy Jane</h2><br><br>
+                        <p>Breakfast/Lunch/Dinner. Pub & whiskey bar come with the interior of a classic English pub, also the dish originated in England "fish and ships".</p><br>
+                        <p><strong>The Average check:</strong> 1500 rubles</p><br>
+                        <p><strong>The Opening hours:</strong></p>
+                            <p>Sunday-Thursday: 09:00 am-02:00 am</p>
+                            <p>Friday-Saturday: 09:00 am-06:00 am</p><br>
+                        <p>Puchkina street, 11</p><br>
+                        <p><strong>Phone:</strong> +7 (343) 317-18-53</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card full-width" style="background-image: url('images/Donna.jpg');" onclick="showOnMap(56.827971, 60.602505, 'Donna Olivia')">
+                <div class="card-text right">
+                    <div style="font-size: 20px;">
+                        <h2>Donna Olivia</h2><br><br>
+                        <p>Welcome to Italian Food destination. Browse recipes for Italian dishes, pasta, desserts, appetizers, sauces, and more!</p><br>
+                        <p><strong>The Average check:</strong> 1000 rubles</p><br>
+                        <p><strong>The Opening hours:</strong></p>
+                            <p>Daily: 24 hours</p><br>
+                        <p>8 Marta street, 41</p><br>
+                        <p><strong>Phone:</strong> +7 (343) 222-19-00</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card full-width" style="background-image: url('images/vietmon.jpg');" onclick="showOnMap(56.839439, 60.609710, 'Vietmon')">
+                <div class="card-text left">
+                    <div style="font-size: 20px;">
+                        <h2>Vietmon</h2><br><br>
+                        <p>Lunch and Dinner. Serving delicious Asian and Vietnam food. The famous Asian place in Yekaterinburg, not only Pho but also honey lemon chicken with rice and more.</p><br>
+                        <p><strong>The Average check:</strong> 650 rubles</p><br>
+                        <p><strong>The Opening hours:</strong></p>
+                            <p>Daily: 11:00 am-11:00 pm</p><br>
+                        <p>Lenina Avenue, 41</p><br>
+                        <p><strong>Phone:</strong> +7 (965) 831-57-41</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card full-width" style="background-image: url('images/Est.jpg');" onclick="showOnMap(56.837726, 60.600843, 'Est Khinkali')">
+                <div class="card-text right">
+                    <div style="font-size: 20px;">
+                        <h2>Est Khinkali</h2><br><br>
+                        <p>Lunch and Dinner. Lovers of Khinkali must not missed, the lovely place and the price of Khinkali starts from 85 rubles!</p><br>
+                        <p><strong>The Average check:</strong> 500 rubles</p><br>
+                        <p><strong>The Opening hours:</strong></p>
+                            <p>Daily: 12:00 pm-00:00 am</p><br>
+                        <p>Lenina Avenue, 28</p><br>
+                        <p><strong>Phone:</strong> +7 (912) 050-03-92</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card full-width" style="background-image: url('images/misly.jpg');" onclick="showOnMap(56.836451, 60.609467, 'Misli Vsluh')">
+                <div class="card-text left">
+                    <div style="font-size: 20px;">
+                        <h2>Misli Vsluh</h2><br><br>
+                        <p>Lunch and Dinner. The restaurant is a stylish and cozy place where you can hold a business meeting, a date or just have a happy meal. Recommended pizza from wood-fired oven with wine, nice combo!</p><br>
+                        <p><strong>The Average check:</strong> 1500 rubles</p><br>
+                        <p><strong>The Opening hours:</strong></p>
+                            <p>Sunday-Thursday: 12:00 pm-11:00 pm</p>
+                            <p>Friday-Saturday: 12:00 pm-00:00 am</p><br>
+                        <p>Puchkina street, 8</p><br>
+                        <p><strong>Phone:</strong> +7 (985) 879-81-44</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card full-width" style="background-image: url('images/shash.jpg');" onclick="showOnMap(56.833536, 60.596693, 'Grill-Bar Shashlikoff')">
+                <div class="card-text right">
+                    <div style="font-size: 20px;">
+                        <h2>Grill-Bar Shashlikoff</h2><br><br>
+                        <p>Lunch and Dinner. Are you seeking for hang out place with friends nearby? Here you are! The perfect choice, nice vibe, good music, and food.</p><br>
+                        <p><strong>The Average check:</strong> 1000 rubles</p><br>
+                        <p><strong>The Opening hours:</strong></p>
+                            <p>Sunday-Thursday: 12:00 pm-01:00 am</p>
+                            <p>Friday-Saturday: 12:00 pm-03:00 am</p><br>
+                        <p>Malysheva street, 36</p><br>
+                        <p><strong>Phone:</strong> +7 (800) 250-11-00</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card full-width" style="background-image: url('images/druzba.jpg');" onclick="showOnMap(56.831590, 60.617696, 'Druzhba')">
+                <div class="card-text left">
+                    <div style="font-size: 20px;">
+                        <h2>Druzhba</h2><br><br>
+                        <p>Lunch and Dinner. Umami! Asian traditional foodstuffs. The most recommended are spring rolls, dim sum and chicken with sweet-sour sauce.</p><br>
+                        <p><strong>The Average check:</strong> 1300 rubles</p><br>
+                        <p><strong>The Opening hours:</strong></p>
+                        <p>Daily: 12:00 pm-11:00 pm</p><br>
+                        <p>Krasnoarmeyskaya street, 66</p><br>
+                        <p><strong>Phone:</strong> +7 (343) 271-78-78</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card full-width" style="background-image: url('images/chastye.jpg');" onclick="showOnMap(56.834845, 60.611542, 'Schastlivy Vmeste')">
+                <div class="card-text right">
+                    <div style="font-size: 20px;">
+                        <h2>Schastlivy Vmeste</h2><br><br>
+                        <p>Lunch and Dinner. A wonderful place comes to serve delicious food and dessert, not only Russian cuisine but also Italian and Georgia cuisine. Like the name of restaurant "Happy together".</p><br>
+                        <p><strong>The Average check:</strong> 1500 rubles</p><br>
+                        <p><strong>The Opening hours:</strong></p>
+                        <p>Daily: 12:00 pm-00:00 am</p>
+                        <br><p>Rozy Lyuksemburg street, 4</p><br>
+                        <p><strong>Phone:</strong> +7 (343) 272-92-10</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция музеев -->
+        <section id="museums" class="info-section hidden">
+            <div class="card full-width" style="background-image: url('images/museum2.jpg');" onclick="showOnMap(56.83185107740688, 60.6037914397125, 'Ernst Neizvestny Art Museum')">
+                <div class="card-text left">
+                    <div style="font-size: 20px;">
+                        <h2>Ernst Neizvestny Art Museum</h2><br><br>
+                        <p>Art museum is dedicated to the work of the sculptors and artists, the artistic works from various ideals since 2013.</p><br>
+                        <p><strong>Entrance fee:</strong> 250 rubles</p><br>
+                        <p><strong>The Opening hours:</strong></p>
+                            <p>Monday-Tuesday: Closed</p>
+                            <p>Wednesday, Friday: 11:00 am-07:00 pm</p>
+                            <p>Thursday, Weekend: 11:00 am-08:00 pm</p><br>
+                        <p>Dobrolyubova Street, 14</p><br>
+                        <p><strong>Phone:</strong> +7 (343) 389-14-82</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card full-width" style="background-image: url('images/gam.jpg');" onclick="showOnMap(56.8367600324963, 60.61033350372874, 'Folk Art Museum Gamayun')">
+                <div class="card-text right">
+                    <div style="font-size: 20px;">
+                        <h2>Folk Art Museum Gamayun</h2><br><br>
+                        <p>There is a place where you can get acquainted with modern Russian Folk Art and enjoyable workshop. Here you can see a variety of exhibitions featuring the works of decorative and applied arts.</p><br>
+                        <p><strong>Entrance fee:</strong> 120 rubles</p><br>
+                        <p><strong>The Opening hours:</strong></p>
+                            <p>Monday: Closed</p>
+                            <p>Tuesday-Friday: 10:00 am-06:00 pm</p>
+                            <p>Weekend: 10:00 am-05:00 pm</p><br>
+                        <p>Gogolya Street, 20/5</p><br>
+                        <p><strong>Phone:</strong> +7 (932) 601-02-42</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card full-width" style="background-image: url('images/petr.jpg');" onclick="showOnMap(56.83625764006595, 60.58604809544131, 'Arts Center Main Avenue')">
+                <div class="card-text left">
+                    <div style="font-size: 20px;">
+                        <h2>Arts Center Main Avenue</h2><br><br>
+                        <p>An art museum which is gathering artistic works from famous artists in Yekaterinburg, paintings, sculptures, impressionism art works, mineral stores and more, especially a portrait painting of Jesus.</p><br>
+                        <p><strong>Entrance fee:</strong> 150 rubles</p><br>
+                        <p><strong>The Opening hours:</strong></p>
+                            <p>Monday: Closed</p>
+                            <p>Tuesday-Sunday: 11:00 am-08:00 pm</p><br>
+                        <p>Lenina Avenue, 8</p><br>
+                        <p><strong>Phone:</strong> +7 (343) 328-31-44</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card full-width" style="background-image: url('images/arch.jpg');" onclick="showOnMap(56.836796411372156, 60.60562038748459, 'Museum of Architecture and Design')">
+                <div class="card-text right">
+                    <div style="font-size: 20px;">
+                        <h2>Museum of Architecture and Design</h2><br><br>
+                        <p>The museum is dominant in architecture and design models, there you can learn about the history of architecture and urban planning in the Urals, there are also graphics, paintings, photographs and virtual tours.</p><br>
+                        <p><strong>Entrance fee:</strong> 300 rubles</p><br>
+                        <p><strong>The Opening hours:</strong></p>
+                            <p>Monday-Tuesday: Closed</p>
+                            <p>Wednesday-Sunday: 11:00 am-07:00 pm</p><br>
+                        <p>Gorkogo Street, 4A</p><br>
+                        <p><strong>Phone:</strong> +7 (343) 372-09-54</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card full-width" style="background-image: url('images/Borya.jpg');" onclick="showOnMap(56.84502759758621, 60.59088418194729, 'Boris Yeltsin Center')">
+                <div class="card-text left">
+                    <div style="font-size: 20px;">
+                        <h2>Boris Yeltsin Center</h2><br><br>
+                        <p>Landmark of the city, cultural center for learning the history of Soviet Union up to the era of President Boris Yeltsin. A modern and remarkable museum, there are also many zones to explore.</p><br>
+                        <p><strong>Entrance fee:</strong> 400 rubles</p><br>
+                        <p><strong>The Opening hours:</strong></p>
+                            <p>Monday: Closed</p>
+                            <p>Tuesday-Sunday: 10:00 am-08:00 pm</p><br>
+                        <p>Boris Yeltsin Street, 3</p><br>
+                        <p><strong>Phone:</strong> +7 (343) 312-43-43</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card full-width" style="background-image: url('images/art.jpg');" onclick="showOnMap( 56.835311537778345, 60.60352826463309, 'Yekaterinburg Museum of Fine Arts')">
+                <div class="card-text right">
+                    <div style="font-size: 20px;">
+                        <h2>Yekaterinburg Museum of Fine Arts</h2><br><br>
+                        <p>Fine Arts landmark is the largest art museum in the Urals. It was founded in 1936, its collections dates to the last quarter of the XIX century, featuring unique exhibitions such as the Basil Cast Iron Pavilion.</p><br>
+                        <p><strong>Entrance fee:</strong> 400 rubles</p><br>
+                        <p><strong>The Opening hours:</strong></p>
+                            <p>Monday: 11:00 am-10:00 pm</p>
+                            <p>Tuesday-Wednesday: Closed</p>
+                            <p>Thursday-Sunday: 11:00 am-07:00 pm</p><br>
+                        <p>Voevodina Street, 5</p><br>
+                        <p><strong>Phone:</strong> +7 (343) 290-90-26</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card full-width" style="background-image: url('images/herm1.jpg');" onclick="showOnMap(56.83338530237175, 60.59610896660596, 'The Hermitage – Ural Centre')">
+                <div class="card-text left">
+                    <div style="font-size: 20px;">
+                        <h2>The Hermitage – Ural Centre</h2><br><br>
+                        <p>The Hermitage – Ural is a museum where you can see collections of art of Russian Empire and Western European centuries.</p><br>
+                        <p><strong>Entrance fee:</strong> 200 rubles</p><br>
+                        <p><strong>The Opening hours:</strong></p>
+                            <p>Monday-Sunday: 11:00 am-10:00 pm</p><br>
+                        <p>Vaynera Street, 11</p><br>
+                        <p><strong>Phone:</strong> +7 (343) 290-90-26</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card full-width" style="background-image: url('images/minecrafty.jpg');" onclick="showOnMap(56.83929055633084, 60.60695428379285, 'Museum of the History of the Stone Cutting and Jewelry Art')">
+                <div class="card-text right">
+                    <div style="font-size: 20px;">
+                        <h2>Museum of the History of the Stone Cutting and Jewelry Art</h2><br><br>
+                        <p>The idea of creating a museum related to the history of stone-cutting in the Urals arose at the end of XIX century in Ural society of natural history lovers. A richness of collection of minerals, original jewelry, which is discovered in Urals Area.</p><br>
+                        <p><strong>Entrance fee:</strong> 200 rubles</p><br>
+                        <p><strong>The Opening hours:</strong></p>
+                            <p>Monday: 10:30 am-10:00 pm</p>
+                            <p>Tuesday-Wednesday: Closed</p>
+                            <p>Thursday: 12:00 pm-07:30 pm</p>
+                            <p>Friday-Sunday: 10:30 am-05:30 pm</p><br>
+                        <p>Lenina Avenue, 37</p><br>
+                        <p><strong>Phone:</strong> +7 (343) 371-13-17</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card full-width" style="background-image: url('images/familyTS.jpg'); " onclick="showOnMap(56.843784219955026, 60.608082474563446, 'Museum of the Sacred Imperial Family')">
+                <div class="card-text left">
+                    <div style="font-size: 20px;">
+                        <h2>Museum of the Sacred Imperial Family</h2><br><br>
+                        <p>Landmark of the city, where reveals the story of the Last Zsar Family “Romanov”. This place was built to dedicate to remembering the passing of the Holy Royal Family, who spent their last days here.</p><br>
+                        <p><strong>Entrance fee:</strong> 250 rubles</p><br>
+                        <p><strong>The Opening hours:</strong></p>
+                            <p>Monday: 10:00 am-05:00 pm</p>
+                            <p>Tuesday-Sunday: 10:00 am-07:00 pm</p><br>
+                        <p>Tolmachyova Street, 34A</p><br>
+                        <p><strong>Phone:</strong> +7 (343) 371-71-67</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card full-width" style="background-image: url('images/museum1.jpg');" onclick="showOnMap(56.837511875015664, 60.605568810781925, 'Museum of Nature')">
+                <div class="card-text right">
+                    <div style="font-size: 20px;">
+                        <h2>Museum of Nature</h2><br><br>
+                        <p>This museum has collected a rich natural science in Urals area, collection consists of over 60 thousand items, such as model of Mammoth Skeleton, which was discovered in 1897 for the first time in Russia, moreover various of collections, stuffed animals and 670+ species of insects.</p><br>
+                        <p><strong>Entrance fee:</strong> 150 rubles</p><br>
+                        <p><strong>The Opening hours:</strong></p>
+                            <p>Monday-Tuesday: Closed</p>
+                            <p>Wednesday-Friday: 11:00 am-07:00 pm</p>
+                            <p>Saturday-Sunday: 11:00 am-06:00 pm</p><br>
+                        <p>Gorkogo Street, 4</p><br>
+                        <p><strong>Phone:</strong> +7 (343) 371-21-13</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция отелей -->
+        <section id="hotels" class="info-section hidden">
+            <div class="card full-width" style="background-image: url('images/hayatt.jpg');" onclick="showOnMap(56.842886, 60.591355, 'Hyatt Regency Ekaterinburg')">
+                <div class="card-text left">
+                    <div style="font-size: 20px;">
+                        <h2>Hyatt Regency Ekaterinburg</h2><br><br>
+                        <p>Hyatt Regency Ekaterinburg is well-known for its luxury environment and proximity to great restaurants and attractions.</p><br>
+                        <p><strong>The Average check:</strong> N/A</p><br>
+                        <p><strong>The Opening hours:</strong></p>
+                        <p>24/7 service</p><br>
+                        <p>Borisa Yeltsina St., 8</p><br>
+                        <p><strong>Phone:</strong> +7 343 253-12-34</p><br>
+                    </div>
+                </div>
+            </div>
+            <div class="card full-width" style="background-image: url('images/ramda.jpg');" onclick="showOnMap(56.775750, 60.717201, 'Ramada')">
+                <div class="card-text right">
+                    <div style="font-size: 20px;">
+                        <h2>Ramada</h2><br><br>
+                        <p>Ramada Yekaterinburg provides great hospitality in a beautiful and convenient location; just five minutes from the International airport Koltsovo and fifteen minutes from the city center of Yekaterinburg.</p><br>
+                        <p><strong>The Average check:</strong> N/A</p><br>
+                        <p><strong>The Opening hours:</strong></p>
+                        <p>24/7 service</p><br>
+                        <p>15 10th km of the Yekaterinburg Road Airport Koltsovo</p><br>
+                        <p><strong>Phone:</strong> +7(343)259-35-35</p><br>
+                    </div>
+                </div>
+            </div>
+            <div class="card full-width" style="background-image: url('images/onegin.jpg');" onclick="showOnMap(56.831359, 60.614522, 'Onegin Hotel')">
+                <div class="card-text left">
+                    <div style="font-size: 20px;">
+                        <h2>Onegin Hotel</h2><br><br>
+                        <p>Onegin Hotel is filled with the traditions of the Russian classicism of the 19th century and the latest modern technologies are combined harmoniously in a single business complex.</p><br>
+                        <p><strong>The Average check:</strong> N/A</p><br>
+                        <p><strong>The Opening hours:</strong></p>
+                        <p>24/7 service</p><br>
+                        <p>Rozy Luksemburg St., 49</p><br>
+                        <p><strong>Phone:</strong> +7 343-310-38-38</p><br>
+                    </div>
+                </div>
+            </div>
+            <div class="card full-width" style="background-image: url('images/centre.jpg');" onclick="showOnMap(56.835831, 60.613173, 'Tsentralny by Usta Hotels')">
+                <div class="card-text right">
+                    <div style="font-size: 20px;">
+                        <h2>Tsentralny by Usta Hotels</h2><br><br>
+                        <p>Located in the historic center of Yekaterinburg, Central Hotel offers modern rooms. The hotel has free Wi-Fi and front desk. Koltsovo Airport is 30 minutes away by car.</p><br>
+                        <p><strong>The Average check:</strong> N/A</p><br>
+                        <p><strong>The Opening hours:</strong></p>
+                        <p>24/7 service</p><br>
+                        <p>Malysheva St., 74</p><br>
+                        <p><strong>Phone:</strong> +8 343-312-37-37</p><br>
+                    </div>
+                </div>
+            </div>           
+            <div class="card full-width" style="background-image: url('images/fourE.jpg');" onclick="showOnMap(56.837167, 60.587397, 'Four Elements Hotel Ekaterinburg')">
+                <div class="card-text left">
+                    <div style="font-size: 20px;">
+                        <h2>Four Elements Hotel Ekaterinburg</h2><br><br>
+                        <p>The first Four Elements hotel in Ekaterinburg is located in the heart of the city, within walking distance from main landmarks and major office buildings.</p><br>
+                        <p><strong>The Average check:</strong> N/A</p><br>
+                        <p><strong>The Opening hours:</strong></p>
+                        <p>24/7 service</p><br>
+                        <p>Lenina Ave., 9А</p><br>
+                        <p><strong>Phone:</strong> +7 (343) 310-01-01</p><br>
+                    </div>
+                </div>
+            </div>
+            <div class="card full-width" style="background-image: url('images/voznes.jpg');" onclick="showOnMap(56.845321, 60.615407, 'Voznesensky Hotel')">
+                <div class="card-text right">
+                    <div style="font-size: 20px;">
+                        <h2>Voznesensky Hotel</h2><br><br>
+                        <p>The Voznesensky hotel, one of the best four-star hotels, is situated in the cultural part of the city near the Kharitonovsky park.</p><br>
+                        <p><strong>The Average check:</strong> N/A</p><br>
+                        <p><strong>The Opening hours:</strong></p>
+                        <p>24/7 service</p><br>
+                        <p>Mamina-Sibiryaka St., 52</p><br>
+                        <p><strong>Phone:</strong> +7 (343) 380-90-90</p><br>
+                    </div>
+                </div>
+            </div>            
+            <div class="card full-width" style="background-image: url('images/greenHot.jpg');" onclick="showOnMap(56.826323, 60.599954, 'Green Park Hotel')">
+                <div class="card-text left">
+                    <div style="font-size: 20px;">
+                        <h2>Green Park Hotel</h2><br><br>
+                        <p>Nearby landmarks such as Alexander Nevskiy Cathedral and New Tikhvin Nunnery make Green Park Hotel a great place to stay when visiting Yekaterinburg.</p><br>
+                        <p><strong>The Average check:</strong> N/A</p><br>
+                        <p><strong>The Opening hours:</strong></p>
+                        <p>24/7 service</p><br>
+                        <p>Ekaterinburg, 24 Narodnoi Voli st.</p><br>
+                        <p><strong>Phone:</strong> +7 (343) 222-00-24</p><br>
+                    </div>
+                </div>
+            </div>
+            <div class="card full-width" style="background-image: url('images/atrium2.jpg');" onclick="showOnMap(56.829002, 60.615810, 'Atrium Palace Hotel')">
+                <div class="card-text right">
+                    <div style="font-size: 20px;">
+                        <h2>Atrium Palace Hotel</h2><br><br>
+                        <p>The hotel is conveniently located in the central park of Ekaterinburg within close vicinity of the city’s administrative offices and places of entertainment.</p><br>
+                        <p><strong>The Average check:</strong> N/A</p><br>
+                        <p><strong>The Opening hours:</strong></p>
+                        <p>24/7 service</p><br>
+                        <p>Kuybishev St., 44</p><br>
+                        <p><strong>Phone:</strong> +7 (343) 359-6000</p><br>
+                    </div>
+                </div>
+            </div>
+            <div class="card full-width" style="background-image: url('images/novotel3.jpg'); " onclick="showOnMap(56.834250, 60.611727, 'Novotel Yekaterinburg Centre')">
+                <div class="card-text left">
+                    <div style="font-size: 20px;">
+                        <h2>Novotel Yekaterinburg Centre</h2><br><br>
+                        <p>The Novotel Yekaterinburg Center is a hotel within the international AccorHotels group managing about 4,000 hotels of different formats throughout the world.</p><br>
+                        <p><strong>The Average check:</strong> N/A</p><br>
+                        <p><strong>The Opening hours:</strong></p>
+                        <p>24/7 service</p><br>
+                        <p>7 Engelsa Street</p><br>
+                        <p><strong>Phone:</strong> +7 (343) 310-12-25</p><br>
+                    </div>
+                </div>
+            </div>
+            <div class="card full-width" style="background-image: url('images/emerald2.jpg'); " onclick="showOnMap(56.837470, 60.586883, 'Emerald Hotel')">
+                <div class="card-text right">
+                    <div style="font-size: 20px;">
+                        <h2>Emerald Hotel</h2><br><br>
+                        <p>Given the close proximity of popular landmarks, guests of Emerald Hotel can easily experience some of Yekaterinburg's most well-known attractions.</p><br>
+                        <p><strong>The Average check:</strong> N/A</p><br>
+                        <p><strong>The Opening hours:</strong></p>
+                        <p>24/7 service</p><br>
+                        <p>38 Sacco and Vanzetti st.</p><br>
+                        <p><strong>Phone:</strong> +7 (343) 227-71-70</p><br>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Карта -->
+        <section id="map-section" class="hidden">
+            <h2>Карта</h2>
+            <div id="map"></div>
+        </section>
+    </main>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
